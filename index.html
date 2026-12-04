@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adhithya J — Web Developer &amp; Bug Bounty Hunter</title>
+<meta name="description" content="Adhithya J: college student, web developer, bug bounty hunter and freelancer. Building secure web apps and automation tools.">
+<meta property="og:title" content="Adhithya J — Web Developer &amp; Bug Bounty Hunter">
+<meta property="og:description" content="Building secure web apps and automation tools.">
+<meta property="og:url" content="https://adhithya-dev.com">
+<meta name="theme-color" content="#050507">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#050507;--fg:#f6eff1;--mut:#a89aa1;--acc:#ff4d6d;--line:rgba(255,255,255,.12);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,7,.8),rgba(5,5,7,.25) 55%,transparent)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 6vw 16px}
+.logo{font:600 22px Fraunces,Georgia,serif;letter-spacing:.02em;color:var(--fg);text-decoration:none}
+.logo i{color:var(--acc);font-style:normal}
+nav .links{display:flex;gap:28px}
+nav a.l{color:var(--mut);text-decoration:none;font-size:14px;transition:color .3s}
+nav a.l:hover{color:var(--fg)}
+section{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 6vw}
+.col{max-width:540px}
+.eye{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:0 0 18px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 20px;letter-spacing:-.02em}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(34px,5vw,58px)}
+p.lead{color:var(--mut);font-size:clamp(16px,1.6vw,19px);margin:0 0 32px;max-width:46ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-block;padding:14px 26px;border-radius:999px;font:500 15px Inter,sans-serif;text-decoration:none;transition:transform .3s,background .3s,border-color .3s}
+.b.p{background:var(--acc);color:#1a0509}
+.b.p:hover{transform:translateY(-2px);background:#ff6b85}
+.b.g{border:1px solid var(--line);color:var(--fg)}
+.b.g:hover{border-color:var(--fg)}
+.feat{display:grid;gap:14px;margin-top:8px}
+.card{padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card b{display:block;font:600 17px Fraunces,Georgia,serif;margin-bottom:4px}
+.card span{color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}.tags span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:8px}
+.stats div b{display:block;font:400 40px Fraunces,Georgia,serif}
+.stats div span{color:var(--mut);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hint{position:fixed;left:6vw;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:5;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);transition:opacity .5s}
+.dots{position:fixed;right:3vw;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px}
+.dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--mut);background:none;padding:0;cursor:pointer;transition:.4s}
+.dots button.on{background:var(--acc);border-color:var(--acc);transform:scale(1.4)}
+footer{margin-top:60px;color:var(--mut);font-size:13px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:760px){
+ .scrim{background:linear-gradient(transparent 30%,rgba(5,5,7,.9) 78%)}
+ nav .links{display:none}
+ section{justify-content:flex-end;padding:100px 6vw calc(56px + env(safe-area-inset-bottom,0px))}
+ .dots{right:14px}
+ .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><div class="scrim"></div>
+<nav>
+ <a class="logo" href="#top">Adhithya<i>.</i></a>
+ <div class="links"><a class="l" href="#about">About</a><a class="l" href="#work">What I do</a><a class="l" href="#contact">Contact</a></div>
+</nav>
+<div class="dots" id="dots"></div>
+<div class="hint" id="hint">Scroll</div>
+
+<section id="top"><div class="col">
+ <p class="eye rv">College student · Web developer · Bug bounty hunter</p>
+ <h1 class="rv" style="--d:.1s">Adhithya J</h1>
+ <p class="lead rv" style="--d:.2s">I build secure web apps and automation tools, and I find the weak spots before anyone else does.</p>
+ <div class="btns rv" style="--d:.3s"><a class="b p" href="#contact">Get in touch</a><a class="b g" href="#about">About me</a></div>
+</div></section>
+
+<section id="about"><div class="col">
+ <p class="eye rv">About</p>
+ <h2 class="rv" style="--d:.1s">A student who builds and tests the web</h2>
+ <p class="lead rv" style="--d:.2s">I’m a college student who enjoys turning ideas into fast, clean websites and checking how secure they really are. I also take on freelance projects.</p>
+ <div class="tags rv" style="--d:.3s"><span>Web development</span><span>Security research</span><span>Automation</span><span>Freelance</span></div>
+</div></section>
+
+<section id="work"><div class="col">
+ <p class="eye rv">What I do</p>
+ <h2 class="rv" style="--d:.1s">Three things, done well</h2>
+ <div class="feat">
+  <div class="card rv" style="--d:.2s"><b>Web development</b><span>Fast, responsive websites and web apps, built cleanly from scratch.</span></div>
+  <div class="card rv" style="--d:.3s"><b>Bug bounty</b><span>Finding and responsibly reporting security issues in web applications.</span></div>
+  <div class="card rv" style="--d:.4s"><b>Automation tools</b><span>Small custom tools that remove repetitive work.</span></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="col">
+ <p class="eye rv">Contact</p>
+ <h2 class="rv" style="--d:.1s">Let’s work together</h2>
+ <p class="lead rv" style="--d:.2s">Open to freelance projects and collaborations. Send me a message and I’ll reply soon.</p>
+ <div class="btns rv" style="--d:.3s"><a class="b p" href="mailto:adhithyaj217@gmail.com">Email me</a><a class="b g" href="https://github.com/Adhi-hub07">GitHub</a></div>
+ <footer class="rv" style="--d:.4s">© 2026 Adhithya J</footer>
+</div></section>
+
+<script>
+const TAU=Math.PI*2,cv=document.getElementById('gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});
+let _s=20261203;const rand=()=>{_s=(_s*1664525+1013904223)>>>0;return _s/4294967296};
+const rnd=(a,b)=>a+rand()*(b-a),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const mx=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const mob=innerWidth<760,N=mob?60000:130000;
+const LIGHT=norm([-.4,.6,.7]),VIEW=norm([0,.5,.85]),HV=norm([LIGHT[0]+VIEW[0],LIGHT[1]+VIEW[1],LIGHT[2]+VIEW[2]]);
+/* physically-inspired baked light: wrap diffuse + specular + rim + occlusion + grain */
+const lit=(c,n,ao=1)=>{if(dot(n,VIEW)<0)n=n.map(x=>-x);
+ const d=Math.max(0,(dot(n,LIGHT)+.3)/1.3),sp=Math.pow(Math.max(0,dot(n,HV)),40)*.4,rm=Math.pow(1-Math.max(0,dot(n,VIEW)),3)*.35,g=(.85+.3*rand())*(rand()<.03?1.4:1);
+ return c.map(x=>x*(.2+.95*d)*ao*g+sp*g+x*rm)};
+const nor=(f,u,v)=>{const e=.005,p=f(u,v);return[p,norm(cross(sub(f(u+e,v),p),sub(f(u,v+e),p)))]};
+
+/* 1 rose */
+const K=34,S=1.25,YO=.45,pet=[];
+for(let k=0;k<K;k++){
+ const t=k/K,g=k*2.39996+rnd(-.05,.05),L=.45+.55*t,p0=.02+.7*t*t+.1*t,a1=-.55*(1-t)+.25*t,a2=.1+.7*t*t,n=60,R=[],Z=[];
+ let r=.02+.07*t,z=.02-.1*t;
+ for(let i=0;i<=n;i++){const u=i/n,ph=p0+a1*u+a2*u*u*u;R.push(r);Z.push(z);r=Math.max(.01,r+Math.sin(ph)*L/n);z+=Math.cos(ph)*L/n}
+ pet.push({t,k,pos:(u,v)=>{u=cl(u);const f=u*n,i=Math.min(n-1,f|0),q=f-i;
+  let rr=R[i]+(R[i+1]-R[i])*q,zz=Z[i]+(Z[i+1]-Z[i])*q;
+  const side=v*.42*L*Math.pow(Math.sin(Math.PI*Math.pow(u,1.6)),.45);
+  rr+=.07*L*Math.sin(u*13+k*2.1+v*2.4)*u*u*Math.abs(v)*(.4+t);zz+=.12*L*v*v*u;
+  const th=g+cl(side/Math.max(rr,.12),-1.7,1.7);return[rr*Math.cos(th),zz,rr*Math.sin(th)]}});
+}
+const stemAt=t=>{const m=1-t,a=[0,.4,0],c=[.3,-.7,.05],b=[.05,-1.4,0];return[0,1,2].map(q=>m*m*a[q]+2*m*t*c[q]+t*t*b[q])};
+const LF=[[.45,.5,.7],[.72,3.6,.62]].map(([t0,az,L])=>{const d=norm([Math.cos(az),.45,Math.sin(az)]);return{o:stemAt(t0),d,L,side:norm(cross(d,[0,1,0]))}});
+function rose(){
+ const r0=rand();
+ if(r0<.07){const c=stemAt(rand()),th=rnd(0,TAU);
+  return[[c[0]+Math.cos(th)*.035,c[1],c[2]+Math.sin(th)*.035],lit([.2,.45,.13],[Math.cos(th),.2,Math.sin(th)],.9)]}
+ if(r0<.12){const l=LF[rand()<.5?0:1],u=Math.pow(rand(),.9),v=rnd(-1,1),w=.22*l.L*Math.pow(Math.sin(Math.PI*Math.pow(u,.8)),.8);
+  const p=[0,1,2].map(q=>l.o[q]+l.d[q]*u*l.L+l.side[q]*v*w+(q===1?-.35*u*u*l.L+.25*v*v*w:0));
+  let c=mx([.08,.24,.07],[.35,.56,.2],.25+.5*rand()*u);if(Math.abs(v)<.07)c=mx(c,[.6,.75,.4],.6);
+  return[p,lit(c,norm([-v*.5*l.side[0],1,-v*.5*l.side[2]]),.5+.5*u)]}
+ const pt=pet[Math.min(K-1,(K*Math.sqrt(rand()))|0)],t=pt.t,u=Math.pow(rand(),.8),v=rnd(-1,1),av=Math.abs(v);
+ const[p,nl]=nor(pt.pos,u,v);
+ let c=mx([.3,0,.06],[.8,.03,.14],sm(0,.5,u));c=mx(c,[1,.28,.38],sm(.6,1,u)*.55*(.4+t));
+ c=mx(c,[1,.78,.84],sm(.9,1,u)*.35+sm(.88,1,av)*.3);c=c.map(x=>x*(.92+.08*Math.sin(v*28+pt.k*1.7)));
+ return[[p[0]*S,p[1]*S+YO,p[2]*S],lit(c,nl,(.35+.65*sm(0,.55,u))*(.5+.5*sm(0,.6,t)))];
+}
+/* 2 lily */
+const LP=[];
+for(let j=0;j<6;j++){const inner=j>2,az=j*TAU/3+(inner?TAU/6:0)+rnd(-.1,.1),L=1.1*rnd(.95,1.05),W=L*(inner?.23:.17),p0=rnd(.6,.8),a1=rnd(.9,1.2),a2=rnd(1.2,1.9),n=60,R=[],Z=[],sp=[],fs=rnd(0,TAU),ca=Math.cos(az),sa=Math.sin(az);
+ let r=.03,z=0;for(let i=0;i<=n;i++){const u=i/n,ph=p0+a1*u+a2*u*u*u;R.push(r);Z.push(z);r+=Math.sin(ph)*L/n;z+=Math.cos(ph)*L/n}
+ for(let i=0;i<70;i++)sp.push([.1+.6*Math.pow(rand(),1.2),rnd(-.8,.8),rnd(.012,.03)]);
+ LP.push({L,W,sp,pos:(u,v)=>{u=cl(u);const f=u*n,i=Math.min(n-1,f|0),q=f-i,ph=p0+a1*u+a2*u*u*u;
+  const rr=R[i]+(R[i+1]-R[i])*q,zz=Z[i]+(Z[i+1]-Z[i])*q,w=W*Math.pow(Math.sin(Math.PI*Math.pow(u,.78)),.72);
+  const off=w*(-.3*v*v+.2*Math.sin(u*20+fs+v*1.3)*v*v*sm(.15,.6,u)),rad=rr-Math.cos(ph)*off,zl=zz+Math.sin(ph)*off,tg=v*w;
+  return[ca*rad-sa*tg,zl-.45,sa*rad+ca*tg]}});
+}
+function lily(){
+ if(rand()<.1){const j=(rand()*7)|0,a=j*TAU/6+.3,len=j===6?.85:.7,t=rand(),rr=.3*len*t*t,at=s=>[Math.cos(a)*.3*len*s*s,len*s*(1-.15*s)-.45,Math.sin(a)*.3*len*s*s];
+  if(rand()<.25&&j<6){const tp=at(1),ph=rnd(0,TAU);return[[tp[0]+Math.cos(ph)*.03,tp[1]+rnd(-.07,.07),tp[2]+Math.sin(ph)*.03],lit(mx([.55,.2,.05],[.9,.5,.15],rand()),[Math.cos(ph),.3,Math.sin(ph)],1)]}
+  const p=at(t);return[p,lit(mx([.8,.86,.36],[.97,.8,.2],t),[Math.cos(a),.5,Math.sin(a)],.9)]}
+ const pt=LP[(rand()*6)|0],u=Math.pow(rand(),.85),v=rnd(-1,1),av=Math.abs(v),[p,nl]=nor(pt.pos,u,v);
+ let c=mx([.82,.07,.27],[.95,.33,.52],sm(.3,.85,av));c=mx(c,[1,.86,.91],Math.max(sm(.8,1,av),sm(.86,1,u)*.6));
+ c=mx(c,[.9,.82,.22],(1-sm(.12,.5,u))*(1-sm(.08,.3+.2*(1-u),av)));
+ for(const s of pt.sp){const du=(u-s[0])*pt.L,dv=(v-s[1])*pt.W;if(du*du*.5+dv*dv<s[2]*s[2]){c=mx(c,[.46,.01,.14],.9);break}}
+ return[p,lit(c,nl,.35+.65*sm(0,.3,u))];
+}
+/* 3 butterfly (monarch) */
+function butterfly(){
+ if(rand()<.06){const t=rand(),th=rnd(0,TAU),rad=.06*Math.sin(Math.PI*Math.pow(t,.7))+.01;
+  return[[rad*Math.cos(th),rad*Math.sin(th)+.05,-.9+1.9*t],lit([.1,.07,.05],[Math.cos(th),Math.sin(th),0],1)]}
+ const side=rand()<.5?-1:1,fore=rand()<.58,cx=fore?.8:.55,cz=fore?-.4:.55,rx=fore?1:.62,rz=fore?.7:.55,rot=fore?-.35:.25;
+ const a=rnd(0,TAU),r=Math.sqrt(rand()),x=r*rx*Math.cos(a),z=r*rz*Math.sin(a);
+ const X=cx+x*Math.cos(rot)-z*Math.sin(rot),Z=cz+x*Math.sin(rot)+z*Math.cos(rot),ang=Math.atan2(Z,X),fr=(ang*7)%1;
+ let c=mx([1,.62,.12],[.9,.3,.02],r);
+ if(r>.82||fr<.07||fr>.93)c=[.04,.03,.03];
+ if(r>.86&&r<.97&&Math.abs(((ang*9)%1)-.5)<.12)c=[.95,.95,.9];
+ return[[side*X*.85,.2*X-.1,Z*.85],lit(c,norm([-side*.22,1,0]),.8)];
+}
+/* 4 dahlia */
+function dahlia(){
+ const k=(rand()*230)|0,rk=.1*Math.sqrt(k),rel=rk/1.52,g=k*2.39996,l=.18+.36*rel,u=rand(),v=rnd(-1,1);
+ const rad=rk+u*l,w=.07+.1*rel,th=g+v*w*Math.pow(Math.sin(Math.PI*Math.pow(u,.8)),.6)/Math.max(rad,.15);
+ const y=.85*(1-Math.pow(rad/2,2))+.14*u*(1-rel)-.1*v*v-.25;
+ let c=mx([1,.62,.15],[.92,.1,.5],sm(0,.8,rel));c=mx(c,[1,.72,.86],sm(.8,1,u)*.5);
+ return[[rad*Math.cos(th),y,rad*Math.sin(th)],lit(c,norm([.43*rad*Math.cos(th),1,.43*rad*Math.sin(th)]),(.5+.6*u)*(.6+.5*(1-rel*.5)))];
+}
+/* 5 galaxy */
+function galaxy(){
+ let r,ang,y;const gs=()=>rand()+rand()+rand()-1.5;
+ if(rand()<.1){r=Math.abs(gs())*.45;ang=rnd(0,TAU);y=gs()*.25}
+ else{r=Math.pow(rand(),.65)*2.1;ang=r*2.3+((rand()*3)|0)*TAU/3+gs()*(.5/(.4+r));y=(rand()+rand()-1)*.14*Math.exp(-r*.6)}
+ let c=r<.8?mx([1,.85,.6],[1,.4,.65],r/.8):mx([1,.4,.65],[.4,.45,1],cl((r-.8)/1.3));
+ let b=rnd(.45,1);if(rand()<.03)b=1.5;
+ return[[r*Math.cos(ang),y,r*Math.sin(ang)],c.map(x=>x*b)];
+}
+const G=[rose,lily,butterfly,dahlia,galaxy],M=G.length,ST=M*6+1,D=new Float32Array(N*ST);
+for(let i=0;i<N;i++){G.forEach((g,j)=>{const[p,c]=g();D.set(p,i*ST+j*6);D.set(c,i*ST+j*6+3)});D[i*ST+M*6]=rand()}
+
+const VS=`attribute vec3 p0,c0,p1,c1,p2,c2,p3,c3,p4,c4;attribute float aS;
+uniform mat3 uR;uniform float uT,uF,uAsp,uPs,uS;uniform vec2 uSh;varying vec3 vC;
+vec3 flow(vec3 p,float t){return vec3(sin(p.y*1.9+t*.55)+.6*sin(p.z*3.1+p.x*1.3+t*.37),sin(p.x*2.2+t*.47+1.7)+.6*sin(p.z*2.7-t*.41+p.y*.9),sin(p.x*2.9+p.y*1.1+t*.43)+.6*sin(p.y*2.5-t*.52));}
+float st(float j){return smoothstep(aS*.35,.65+aS*.35,clamp(uS-j,0.,1.));}
+void main(){
+float t0=st(0.),t1=st(1.),t2=st(2.),t3=st(3.);
+vec3 p=mix(mix(mix(mix(p0,p1,t0),p2,t1),p3,t2),p4,t3);
+vec3 c=mix(mix(mix(mix(c0,c1,t0),c2,t1),c3,t2),c4,t3);
+float tr=sin(3.14159*t0)+sin(3.14159*t1)+sin(3.14159*t2)+sin(3.14159*t3);
+p+=tr*.7*flow(p*.8+aS*20.,uT*.5);
+p+=.02*flow(p,uT)+.008*flow(p*3.7+4.,uT*1.9);
+p+=.002*vec3(sin(uT*2.3+aS*90.),cos(uT*2.9+aS*70.),sin(uT*1.7+aS*50.));
+vec3 q=uR*p;q.xy+=uSh;float w=6.-q.z;
+vC=c*(1.+.6*tr)*(.55+.45*(1.-smoothstep(4.6,7.6,w)));
+gl_Position=vec4(q.x*uF/uAsp,q.y*uF,-q.z*.15*w,w);
+gl_PointSize=uPs*6./w;}`;
+const FS=`precision mediump float;varying vec3 vC;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d);if(r>.25)discard;gl_FragColor=vec4(vC*(1.15-1.6*r),1.);}`;
+const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,D,gl.STATIC_DRAW);
+for(let j=0;j<M;j++)[['p',0],['c',12]].forEach(([n,o])=>{const l=gl.getAttribLocation(pr,n+j);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,ST*4,j*24+o)});
+{const l=gl.getAttribLocation(pr,'aS');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,1,gl.FLOAT,false,ST*4,M*24)}
+const U={};['uR','uT','uF','uAsp','uPs','uS','uSh'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height)}
+addEventListener('resize',resize);resize();
+
+const secs=[...document.querySelectorAll('section')],dots=document.getElementById('dots'),hint=document.getElementById('hint');
+secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Go to section '+(i+1));b.onclick=()=>s.scrollIntoView({behavior:'smooth'});dots.appendChild(b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const m={x:0,y:0,tx:0,ty:0};
+addEventListener('pointermove',e=>{m.tx=e.clientX/innerWidth*2-1;m.ty=e.clientY/innerHeight*2-1});
+let sCur=0,t=0,last=performance.now();
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ const fr=cl(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)),sT=fr*(M-1),i0=Math.floor(Math.min(sT,M-1.001));
+ sCur+=(i0+sm(.2,.8,sT-i0)-sCur)*.07;
+ m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;
+ const idx=Math.round(fr*(secs.length-1));
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
+ hint.style.opacity=scrollY>40?0:1;
+ const ay=t*.12+m.x*.4+sCur*.5,ax=.55+m.y*.15+Math.max(0,sCur-3)*.3+Math.sin(t*.17)*.04;
+ const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax),asp=cv.width/cv.height;
+ gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ gl.uniformMatrix3fv(U.uR,false,[cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]);
+ gl.uniform1f(U.uT,t);gl.uniform1f(U.uAsp,asp);gl.uniform1f(U.uS,sCur);
+ gl.uniform1f(U.uF,Math.min(3.4,6*asp/1.4)*(asp<1?.85:1));
+ gl.uniform1f(U.uPs,Math.max(1.3,Math.min(cv.height,cv.width*1.2)/900*1.9));
+ gl.uniform2f(U.uSh,asp>1.1?1.15:0,asp>1.1?0:.9);
+ gl.drawArrays(gl.POINTS,0,N);
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
